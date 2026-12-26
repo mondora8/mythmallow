@@ -2,6 +2,8 @@
 
 A turn-based match-3 duel for phones. Two players share one board: 4 rounds, 2 moves a turn, highest score wins.
 
+Play: https://mythmallow.vercel.app (pushing to `main` deploys it)
+
     npm install
     npm start        # http://localhost:8080 (set PORT to change it)
     npm test
