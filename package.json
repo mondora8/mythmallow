@@ -1,0 +1,18 @@
+{
+  "name": "mythmallow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Match-three duels with baby mythical creatures: mobile web client and match server",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/rules.test.js test/server.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "redis": "^4.7.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
