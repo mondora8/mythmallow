@@ -1,0 +1,8 @@
+<resources>
+    <color name="teal">#0f8f9a</color><color name="icon_bg">#17a8ae</color>
+    <style name="Game" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/teal</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

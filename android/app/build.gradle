@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+// The web game is copied in from ../public at build time, so the app and the site share one source.
+def webDir = layout.buildDirectory.dir('generated/web')
+def syncWeb = tasks.register('syncWeb', Sync) {
+    from(rootProject.file('../public')) { exclude 'manifest.webmanifest' }
+    into webDir.map { it.dir('www') }
+    filesMatching('index.html') {
+        filter { line ->
+            if (line.contains('rel="manifest"')) return ''
+            if (line.contains('fonts.googleapis.com')) return '<link rel="stylesheet" href="fonts/fonts.css">'
+            return line.replace('<script src="rules.js">', '<script src="app.js"></script><script src="rules.js">')
+        }
+    }
+}
+
+android {
+    namespace 'com.mythmallow.game'
+    compileSdk 36
+    defaultConfig { applicationId 'com.mythmallow.game'; minSdk 26; targetSdk 36; versionCode 1; versionName '1.0.0' }
+    sourceSets { main { assets.srcDir(webDir) } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    // The release key is never stored here: pass -PkeyFile=... and put its password in MYTH_KEY_PASS.
+    def key = findProperty('keyFile')
+    if (key) signingConfigs { release { storeFile file(key); storePassword System.getenv('MYTH_KEY_PASS'); keyAlias 'mythmallow'; keyPassword System.getenv('MYTH_KEY_PASS') } }
+    buildTypes { release { minifyEnabled false; if (key) signingConfig signingConfigs.release } }
+}
+tasks.named('preBuild') { dependsOn syncWeb }
