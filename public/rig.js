@@ -1,6 +1,6 @@
 /* Character rig: one skeleton for the whole cast, posed by numbers. cast.js holds the creatures.
    Origin is between the feet, y goes up as negative. A character is about 300 units tall. */
-const TAU = Math.PI * 2, INK = '#1a1045';
+const TAU = Math.PI * 2, INK = '#22125c';
 const sin = Math.sin, cos = Math.cos, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
 const ell = (x, y, rx, ry, r = 0) => { const p = new Path2D(); p.ellipse(x, y, rx, ry, r, 0, TAU); return p; };
 const P = d => new Path2D(d);
@@ -16,12 +16,12 @@ function crescent(p, dx, dy) {
 }
 function form(c, p, col, y0, y1, lw = 6, d = 8) {
   const g = c.createLinearGradient(-20, y0, 14, y1);
-  g.addColorStop(0, col[0]); g.addColorStop(.55, col[1]); g.addColorStop(1, col[2]);
+  g.addColorStop(0, col[0]); g.addColorStop(.62, col[1]); g.addColorStop(1, col[2]);
   c.fillStyle = g; c.fill(p);
   if (d) {
     c.save(); c.clip(p);
-    c.globalAlpha *= .55; c.fillStyle = col[2]; c.fill(crescent(p, -d, -d * 1.1), 'evenodd');
-    c.globalAlpha *= .9; c.fillStyle = col[0]; c.fill(crescent(p, d * .55, d * .7), 'evenodd');
+    c.globalAlpha *= .42; c.fillStyle = col[2]; c.fill(crescent(p, -d, -d * 1.1), 'evenodd');
+    c.globalAlpha *= 1.7; c.fillStyle = col[0]; c.fill(crescent(p, d * .55, d * .7), 'evenodd');
     c.restore();
   }
   if (lw) { c.strokeStyle = INK; c.lineWidth = lw; c.lineJoin = c.lineCap = 'round'; c.stroke(p); }
@@ -111,7 +111,7 @@ function mouth(c, p, x, y, w) {
 function cheeks(c, p, x, y, col = '#ff6fae') { c.save(); c.globalAlpha *= .55; c.fillStyle = col; for (const s of [-1, 1]) { c.beginPath(); c.ellipse(s * x + p.lx * 5, y, 14, 9, 0, 0, TAU); c.fill(); } c.restore(); }
 function button(c, x, y, r, col) { const p = ell(x, y, r, r); form(c, p, col, y - r, y + r, 4, 2); gloss(c, x - r * .3, y - r * .35, r * .3, r * .2); }
 
-const PAL = { gold: ['#fff39a', '#ffc81f', '#e07a00'], white: ['#ffffff', '#f1ecff', '#b9a8e6'], pink: ['#ff9ad2', '#ff3d9e', '#b80d78'], purple: ['#c07bff', '#8a2ff0', '#4c0fa8'], blue: ['#7fe3ff', '#1f9dff', '#0b46c9'], red: ['#ff8a7a', '#f5304e', '#a30b46'], teal: ['#8dfbe6', '#17cdbd', '#07838f'], dark: ['#6b52b8', '#35207a', '#1a0a4a'] };
+const PAL = { gold: ['#fff39a', '#ffc81f', '#e07a00'], white: ['#ffffff', '#f1ecff', '#b9a8e6'], pink: ['#ff9ad2', '#ff3d9e', '#b80d78'], purple: ['#c07bff', '#8a2ff0', '#6c22d8'], blue: ['#7fe3ff', '#1f9dff', '#1c60ec'], red: ['#ff8a7a', '#f5304e', '#d01f58'], teal: ['#8dfbe6', '#17cdbd', '#0fa9b4'], dark: ['#6b52b8', '#4c33ad', '#2f1a80'] };
 const BEAK = P('M-26,4 C-18,-10 -8,-18 0,-18 C8,-18 18,-10 26,4 C14,14 -14,14 -26,4Z');
 function nose(c, p, y, rx, ry, col) { c.save(); c.translate(p.lx * 7, p.ly * 3); const q = P(`M${-rx},${y - 3} C${-rx},${y - ry} ${rx},${y - ry} ${rx},${y - 3} C${rx},${y + 4} 5,${y + ry} 0,${y + ry} C-5,${y + ry} ${-rx},${y + 4} ${-rx},${y - 3}Z`); form(c, q, col, y - ry, y + ry, 5, 0); gloss(c, -4, y - 3, 4, 2, 0, .8); c.restore(); }
 

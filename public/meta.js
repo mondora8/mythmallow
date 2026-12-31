@@ -38,11 +38,11 @@ const PAGES = [
   { name: 'Toy box', rare: 1, items: ['meteor', 'hole', 'prism', 'mash', 'tails', 'bouquet'].map(b => ({ b, name: Rules.BY[b].name })) },
   { name: 'Legends', rare: 2, items: [...CAST.slice(0, 5).map((h, i) => ({ h: i, a: h.win, t: .7, name: ['Dragon king', 'Reborn', 'Sky captain', 'Pond champion', 'Nine lives'][i] })), { h: 6, a: 'celebrate', t: .1, name: 'The referee' }] },
 ];
-const RARE = [['Common', '#9fe4ff', '#3d9bff'], ['Rare', '#dcc2ff', '#8a4df0'], ['Legendary', '#fff6a0', '#ff9a1f']];
+const RARE = [['Common', '#aeeaff', '#45a8ff'], ['Rare', '#ead6ff', '#a566ff'], ['Legendary', '#fffbb0', '#ffab2e']];
 function openPack() { save.packs--; const out = []; for (let i = 0; i < 3; i++) { const q = Math.random(), p = q < .32 ? 0 : q < .64 ? 1 : q < .88 ? 2 : 3, k = Math.random() * 6 | 0, id = p * 6 + k, dup = !!save.stickers[id]; save.stickers[id] = (save.stickers[id] || 0) + 1; if (dup) save.coins += 15 * (PAGES[p].rare + 1); out.push({ id, p, k, dup }); } store(); return out; }
 function drawSticker(cv, id, have = true) {
   const p = PAGES[id / 6 | 0], it = p.items[id % 6], n = cv.width, c = cv.getContext('2d'), [, a, b] = RARE[p.rare]; c.clearRect(0, 0, n, n); c.save(); c.scale(n / 200, n / 200);
-  if (!have) { c.fillStyle = 'rgba(26,16,69,.1)'; c.fill(rr(8, 8, 184, 184, 26)); c.strokeStyle = 'rgba(26,16,69,.3)'; c.lineWidth = 4; c.setLineDash([10, 9]); c.stroke(rr(8, 8, 184, 184, 26)); c.setLineDash([]); wordAt(c, '?', 100, 104, 80, '#fff'); c.restore(); return; }
+  if (!have) { c.globalAlpha = .42; c.fillStyle = vgrad(c, 8, 192, a, b); c.fill(rr(8, 8, 184, 184, 26)); c.globalAlpha = 1; c.strokeStyle = b; c.lineWidth = 4; c.setLineDash([10, 9]); c.stroke(rr(8, 8, 184, 184, 26)); c.setLineDash([]); wordAt(c, '?', 100, 104, 80, '#fff'); c.restore(); return; }
   c.fillStyle = INK; c.fill(rr(4, 4, 192, 192, 30)); c.fillStyle = '#fff'; c.fill(rr(9, 9, 182, 182, 26)); const I = rr(17, 17, 166, 166, 20); c.fillStyle = vgrad(c, 17, 183, a, b); c.fill(I); c.save(); c.clip(I); c.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 10; i++) { const q = i / 10 * TAU; c.beginPath(); c.moveTo(100, 100); c.lineTo(100 + cos(q) * 200, 100 + sin(q) * 200); c.lineTo(100 + cos(q + .3) * 200, 100 + sin(q + .3) * 200); c.fill(); }
   if (it.b) { c.translate(100, 100); c.scale(1.35, 1.35); BADGE[it.b](c); } else { const h = CAST[it.h] || REF, P0 = poseOf(h, it.a, it.t * ANIMS[it.a].d); P0.y *= .2; drawChar(c, h, P0, 100, 178, .52, 1, false); }
   c.restore(); c.strokeStyle = INK; c.lineWidth = 5; c.stroke(I); c.restore();

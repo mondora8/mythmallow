@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
             getWindow().setAttributes(p);
         }
         root = new FrameLayout(this);
-        root.setBackgroundColor(0xff0f8f9a);
+        root.setBackgroundColor(0xff16bccb);
         root.setOnApplyWindowInsetsListener((v, in) -> { // keep the game clear of camera cutouts, and of the keyboard while typing a name
             if (Build.VERSION.SDK_INT >= 30) {
                 android.graphics.Insets i = in.getInsets(WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
